@@ -1,0 +1,116 @@
+{
+  "name": "task-visual-editor",
+  "displayName": "Task Visual Editor",
+  "description": "Visual interface for editing VSCode tasks.json",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:taskVisualEditor.openExplorer"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "id": "taskVisualExplorer",
+          "name": "Task Visual Editor",
+          "when": "workspaceHasFolder"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "taskVisualEditor.openExplorer",
+        "title": "Open Task Visual Editor",
+        "category": "Task Visual Editor"
+      },
+      {
+        "command": "taskVisualEditor.createTask",
+        "title": "Create New Task",
+        "category": "Task Visual Editor"
+      },
+      {
+        "command": "taskVisualEditor.editTask",
+        "title": "Edit Task",
+        "category": "Task Visual Editor"
+      },
+      {
+        "command": "taskVisualEditor.runTask",
+        "title": "Run Task",
+        "category": "Task Visual Editor"
+      },
+      {
+        "command": "taskVisualEditor.refresh",
+        "title": "Refresh Tasks",
+        "category": "Task Visual Editor"
+      },
+      {
+        "command": "taskVisualEditor.openVisualEditor",
+        "title": "Open Visual",
+        "category": "Task Visual Editor"
+      },
+      {
+        "command": "taskVisualEditor.openVisualEditorForTask",
+        "title": "Edit Task",
+        "category": "Task Visual Editor"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "taskVisualEditor.createTask",
+          "when": "view == taskVisualExplorer",
+          "group": "navigation"
+        },
+        {
+          "command": "taskVisualEditor.refresh",
+          "when": "view == taskVisualExplorer",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "taskVisualEditor.editTask",
+          "when": "view == taskVisualExplorer",
+          "group": "inline"
+        },
+        {
+          "command": "taskVisualEditor.runTask",
+          "when": "view == taskVisualExplorer",
+          "group": "inline"
+        },
+        {
+          "command": "taskVisualEditor.openVisualEditorForTask",
+          "when": "view == taskVisualExplorer",
+          "group": "inline"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.60.0",
+    "@types/glob": "^7.2.0",
+    "@types/mocha": "^9.1.1",
+    "@types/node": "16.x",
+    "@typescript-eslint/eslint-plugin": "^5.31.0",
+    "@typescript-eslint/parser": "^5.31.0",
+    "eslint": "^8.20.0",
+    "glob": "^8.0.3",
+    "mocha": "^10.0.0",
+    "typescript": "^4.7.4",
+    "@vscode/test-electron": "^2.1.5"
+  }
+}
